@@ -1,5 +1,3 @@
-# Home
-
 This library was inspired by [ELM](https://guide.elm-lang.org/architecture/) architecture and is fully written in Kotlin.
 
 ### Main Components
