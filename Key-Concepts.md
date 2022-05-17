@@ -39,7 +39,7 @@ Both aforementioned functions might be used as updaters since function signature
 
 Ok, we know that Updater is an impure function that computes a new state given some message and state. The question is how to make say an HTTP request to a server? We can't do that with our Updater without breaking its purity. 
 
-The Resolver does just that, it consumes input from Updater (our Update data structure) and resolves commands to messages (remember that message is input to our Updater). It has the following declaration:
+The Resolver does just that, it consumes input from Updater (our Update data structure) and resolves commands to messages (remember that message is the first argument in our Updater). It has the following declaration:
 
 ```kotlin
 public typealias Resolver<C, M> = (command: C, context: ResolveCtx<M>) -> Unit
@@ -50,6 +50,51 @@ public data class ResolveCtx<in M> internal constructor(
 )
 
 public typealias Sink<T> = suspend (T) -> Unit
+```
+
+While resolving commands Resolver is allowed to produce [side effects](https://en.wikipedia.org/wiki/Side_effect_(computer_science)), which means it's perfect place to make HTTP calls, query a database, etc.
+
+ResolverCtx is just a structure that represents a resolver context. It consists of `sink` and `scope` that can be used to resolve effects. `sink` should be used to consume resolved messages while `scope` should be used for launching long-running/blocking operations and it's tied app lifecycle.
+
+`Important! Do not store references to [sink] or [scope] since they might change between resolver invocations`
+
+Here is the sample code to create a Resolver that queries API and returns a list of registered users:
+
+```kotlin
+class ApiResolver(
+    private val httpClient: HttpClient
+) : Resolver<Filter, Message> {
+    override fun invoke(
+        command: Filter,
+        context: ResolveCtx<Message>
+    ) = with(context) {
+
+        val request = HttpRequestBuilder(
+            scheme = URLProtocol.HTTPS.name,
+            host = "example.org",
+            path = "/v1/users"
+        ) {
+            parameters.append("registered", command.registeredOnly)
+        }
+
+        scope.launch {
+            sink(UsersLoaded(httpClient.get(request).body<UsersResponse>()))
+        }
+        // or just the same but with help of DSL
+        context effect UsersLoaded(httpClient.get(request).body<UsersResponse>())
+    }
+}
+
+// Some app-wide Message interface
+
+sealed interface Message
+
+@JvmInline
+value class UsersLoaded(val users: List<User>) : Message
+
+// Some filter declaration
+
+data class Filter(val registeredOnly: Boolean, ...)
 ```
 
 ### Component
