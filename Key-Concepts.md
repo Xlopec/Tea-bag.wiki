@@ -78,10 +78,10 @@ class ApiResolver(
         }
 
         scope.launch {
-            sink(UsersLoaded(httpClient.get(request).body<UsersResponse>()))
+            sink(UsersLoaded(httpClient.get(request).body<UsersResponse>().toUsersList()))
         }
         // or just the same but with help of DSL
-        context effect UsersLoaded(httpClient.get(request).body<UsersResponse>())
+        context effect UsersLoaded(httpClient.get(request).body<UsersResponse>().toUsersList())
     }
 }
 
