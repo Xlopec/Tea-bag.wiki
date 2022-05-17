@@ -1,4 +1,4 @@
-What is an Updater?
+### Updater
 
 In the Tea Core Updater is nothing but a regular **pure** function that accepts a message and current state and produces updated state with set of commands to be executed later. Updater and Update declared as the following:
 
@@ -34,3 +34,17 @@ fun FiltersState.toFiltersUpdate(
 ```
 
 Both aforementioned functions might be used as updaters since function signatures match the Updater definition and they are both `pure`. Being pure is an important characteristic of Updater since it allows us to parallelize them, memoize computations and so on. We'll see how to achieve to parallelize them a bit later.
+
+### Component
+
+Component wires all aforementioned functions and components together - initializer, updater, and resolver. Together with an environment (container with dependencies), they form component. Component binds all these functions together and it is responsible for state management. The component can be considered as a function with the following signature:
+
+```kotlin
+(messages: Flow<M>) -> Flow<Snapshot<M, S, C>>
+``` 
+
+which means it accepts messages and returns immutable snapshots. Snapshots describe the app's state at a particular moment of time. 
+
+Data flow can be described as a sequence using the following pseudo-code notation:
+
+```() -> Initial State + Initial Messages => updater(Initial State, Initial Messages) -> State + Commands => Resolver(Commands) -> Messages => updater(State, Messages) -> State + Commands => ...```
