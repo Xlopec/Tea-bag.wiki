@@ -35,6 +35,23 @@ fun FiltersState.toFiltersUpdate(
 
 Both aforementioned functions might be used as updaters since function signatures match the Updater definition and they are both `pure`. Being pure is an important characteristic of Updater since it allows us to parallelize them, memoize computations and so on. We'll see how to achieve to parallelize them a bit later.
 
+### Resolver
+
+Ok, we know that Updater is an impure function that computes a new state given some message and state. The question is how to make say an HTTP request to a server? We can't do that with our Updater without breaking its purity. 
+
+The Resolver does just that, it consumes input from Updater (our Update data structure) and resolves commands to messages (remember that message is input to our Updater). It has the following declaration:
+
+```kotlin
+public typealias Resolver<C, M> = (command: C, context: ResolveCtx<M>) -> Unit
+
+public data class ResolveCtx<in M> internal constructor(
+    public val sink: Sink<M>,
+    public val scope: CoroutineScope,
+)
+
+public typealias Sink<T> = suspend (T) -> Unit
+```
+
 ### Component
 
 Component wires all aforementioned functions and components together - initializer, updater, and resolver. Together with an environment (container with dependencies), they form component. Component binds all these functions together and it is responsible for state management. The component can be considered as a function with the following signature:
