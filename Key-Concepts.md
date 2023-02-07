@@ -56,7 +56,7 @@ While resolving commands Resolver is allowed to produce [side effects](https://e
 
 ResolverCtx is just a structure that represents a resolver context. It consists of `sink` and `scope` that can be used to resolve effects. `sink` should be used to consume resolved messages while `scope` should be used for launching long-running/blocking operations and it's tied app lifecycle.
 
-`Important! Do not store references to [sink] or [scope] since they might change between resolver invocations`
+`Important! Do not store references to [sink] or [scope] since they might change between method invocations`
 
 Here is the sample code to create a Resolver that queries API and returns a list of registered users:
 
