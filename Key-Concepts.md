@@ -58,7 +58,7 @@ ResolverCtx is just a structure that represents a resolver context. It consists 
 
 `Important! Do not store references to [sink] or [scope] since they might change between method invocations`
 
-Here is the sample code to create a Resolver that queries API and returns a list of registered users:
+Here is the sample code that shows how to create a Resolver that queries API and returns a list of registered users:
 
 ```kotlin
 class ApiResolver(
