@@ -105,7 +105,7 @@ data class Filter(val registeredOnly: Boolean, ...)
 
 ### Component
 
-Component wires all aforementioned functions and components together - initializer, updater, and resolver. Together with an environment (container with dependencies), they form component. Component binds all these functions together and it is responsible for state management. The component can be considered as function with the following signature:
+Component wires all aforementioned entities together - initializer, updater, and resolver. Together with an environment (container with dependencies), they form component. Component binds all these functions together and it is responsible for state management. The component can be considered as function with the following signature:
 
 ```kotlin
 (messages: Flow<M>) -> Flow<Snapshot<M, S, C>>
