@@ -105,14 +105,14 @@ data class Filter(val registeredOnly: Boolean, ...)
 
 ### Component
 
-Component wires all aforementioned entities together - initializer, updater, and resolver. Together with an environment (container with dependencies), they form component. Component binds all these functions together and it is responsible for state management. The component can be considered as function with the following signature:
+Component wires all aforementioned entities together - Initializer, Updater, and Resolver. Together they form Component. The main function of any Component is state management. Component can be considered as a function with the following signature:
 
 ```kotlin
 (messages: Flow<M>) -> Flow<Snapshot<M, S, C>>
-``` 
+```
 
-It means that it accepts messages and returns immutable snapshots. Snapshots describe the app's state at a particular moment in time. 
-Snapshots are nothing but data class that holds the current state of the component, for example:
+It means that it accepts messages and returns snapshots. Snapshots describe the app's state at a particular moment in time. 
+Snapshot is nothing but an immutable data class that holds the current state of the component in the moment of time, for example:
 
 ```kotlin
 data class Snapshot<out M, out S, out C>(
@@ -135,4 +135,17 @@ data class Snapshot<out M, out S, out C>(
 )
 ```
 
-Aaaaand that's it for key concepts
+To produce Component instances we have the following factory function:
+
+```kotlin
+public fun <M, S, C> Component(
+    initializer: Initializer<S, C>,
+    resolver: Resolver<M, S, C>,
+    updater: Updater<M, S, C>,
+    scope: CoroutineScope,
+    shareOptions: ShareOptions = ShareStateWhileSubscribed,
+): Component<M, S, C> = ..
+```
+
+
+Aaaaand that's it. After we learned Tea-Bag key concepts we are ready to build something useful (or not) out of it
