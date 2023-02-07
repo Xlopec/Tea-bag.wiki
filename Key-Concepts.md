@@ -128,7 +128,3 @@ data class Snapshot<out M, out S, out C>(
     val message: M,
 )
 ```
-
-Data flow can be described as a sequence using the following pseudo-code notation:
-
-```() -> Initial State + Initial Messages => updater(Initial State, Initial Messages) -> State + Commands => Resolver(Commands) -> Messages => updater(State, Messages) -> State + Commands => ...```
