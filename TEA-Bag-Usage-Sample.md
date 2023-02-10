@@ -56,7 +56,7 @@ We did it! Everything works and looks simple, however, this code doesn't scale w
 
 Let's say the domain expert came to us and said that the initial ```counter``` value is stored on a remote DB and we should make our ```initializer``` return values from that remote database. Also, we shouldn't forget any updates made to ```counter``` must be visible across the app and reflected on UI.
 
-We can try tackling all the aforementioned problems using TEA. We'll implement new requirements a bit later. Let's first adjust our code to use the TEA library.
+We can try tackling all the aforementioned problems using TEA. We'll implement new requirements a bit later. Let's first adjust our code to use the TEA-Bag library.
 
 Taking Initializer's signature into account it becomes:
 
@@ -121,4 +121,4 @@ Display: Regular(currentState=3, commands=[2], previousState=1, message=2)
 Display: Regular(currentState=0, commands=[-3], previousState=3, message=-3)
 ```
 
-That's it, we implemented our application using the TEA library! We'll see later how this approach scales
+That's it, we implemented our application using the TEA-Bag library! We'll see later how this approach scales
