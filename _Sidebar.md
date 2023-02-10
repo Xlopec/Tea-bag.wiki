@@ -1,6 +1,6 @@
 - [Home](https://github.com/Xlopec/Tea-bag/wiki)
 
-Starting working with TEA:
+Starting working with TEA-bag:
 
 - [Key Concepts](https://github.com/Xlopec/Tea-bag/wiki/Key-Concepts)
 - [TEA Usage Sample](https://github.com/Xlopec/Tea-bag/wiki/TEA-Usage-Sample)
