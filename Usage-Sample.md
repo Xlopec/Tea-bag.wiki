@@ -25,12 +25,26 @@ fun track(
     println("Track: delta $delta, counter $counter")
 }
 
+// display implementation
 fun display(
     delta: Int,
     counter: Int,
 ) {
-    println("Display: delta $delta, counter $counte")
+    println("Display: delta $delta, counter $counter")
 }
 ```
 
+Putting it all together we'll get:
+
+```kotlin
+fun main() {
+    val delta = 1
+    var counter = add(delta = delta, counter = initializer())
+
+    track(delta, counter)
+    display(delta, counter)
+}
+```
+
+We did it! Everything works and looks simple, however, this code doesn't scale well. Problems start arising when we start working with mutable state, and things are getting worse when concurrency comes into play. Let's say domain expert came to us and said that the initial ```counter``` value is stored on a remote DB and we should make our ```initializer``` return values from that remote database. Also, we shouldn't forget any updates made to ```counter``` must be visible across the app and reflected on UI.
 
