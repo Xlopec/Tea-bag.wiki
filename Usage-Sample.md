@@ -111,7 +111,7 @@ fun main() = runBlocking {
     component(+1, +2, -3).collect(::display)
 }
 ```
-It produces:
+Whick produces:
 ```
 Display: Initial(currentState=0, commands=[])
 Track: "Regular(currentState=1, commands=[1], previousState=0, message=1)"
