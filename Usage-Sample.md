@@ -54,13 +54,13 @@ fun main() {
 
 We did it! Everything works and looks simple, however, this code doesn't scale well. Problems start arising when we start working with mutable state, and things are getting worse when concurrency comes into play. 
 
-### Scalable Implementation
+### TEA Implementation
 
 Let's say the domain expert came to us and said that the initial ```counter``` value is stored on a remote DB and we should make our ```initializer``` return values from that remote database. Also, we shouldn't forget any updates made to ```counter``` must be visible across the app and reflected on UI.
 
 We can try tackling all the aforementioned problems using TEA. We'll implement new requirements a bit later. Let's first adjust our code to use the TEA library.
 
-Taking Initializer's [signature](https://github.com/Xlopec/Tea-bag/wiki/Key-Concepts#initializer) into account it becomes:
+Taking Initializer's signature into account it becomes:
 
 ```kotlin
 public typealias Initializer<S, C> = suspend () -> Initial<S, C>
@@ -111,7 +111,7 @@ fun main() = runBlocking {
     component(+1, +2, -3).collect(::display)
 }
 ```
-Whick produces:
+Which produces:
 ```
 Display: Initial(currentState=0, commands=[])
 Track: "Regular(currentState=1, commands=[1], previousState=0, message=1)"
@@ -122,3 +122,5 @@ Display: Regular(currentState=1, commands=[1], previousState=0, message=1)
 Display: Regular(currentState=3, commands=[2], previousState=1, message=2)
 Display: Regular(currentState=0, commands=[-3], previousState=3, message=-3)
 ```
+
+That's it, we implemented our application using the TEA library! We'll see later how this approach scales
