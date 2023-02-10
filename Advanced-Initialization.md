@@ -20,7 +20,7 @@ fun AppInitializer(
    Initial(dao.queryInitialCounter())
 }
 ```
-
+Exceptions that might occur inside Initializer will be delivered to a Component's coroutine scope.
 
 Here is a more sophisticated [KMM sample](https://github.com/Xlopec/Tea-bag/blob/master/samples/shared-app-lib/src/commonMain/kotlin/io/github/xlopec/reader/app/AppInitializer.kt) that reads application preferences and based on this calculates initial screen state
 
