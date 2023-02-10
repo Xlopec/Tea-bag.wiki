@@ -2,6 +2,8 @@
 
 We'll start from something simple, for example, our [sample](https://github.com/Xlopec/Tea-bag#quick-sample) from README. Let's say we want to implement application that adds two numbers ¯\_(ツ)_/¯, displays the result and sends it to some analytic service. 
 
+### Initial Implementation
+
 Okay, with all these inputs in place now we're ready to implement our application. Let's begin implementation from domain. After hours of trials we've got the following function that calculates the sum of two numbers:
 
 ```kotlin
@@ -40,11 +42,19 @@ Putting it all together we'll get:
 fun main() {
     val delta = 1
     var counter = add(delta = delta, counter = initializer())
-
+    
+    track(delta, counter)
+    display(delta, counter)
+    counter = add(delta = delta, counter = initializer())
+    // ... more calculations
     track(delta, counter)
     display(delta, counter)
 }
 ```
 
-We did it! Everything works and looks simple, however, this code doesn't scale well. Problems start arising when we start working with mutable state, and things are getting worse when concurrency comes into play. Let's say domain expert came to us and said that the initial ```counter``` value is stored on a remote DB and we should make our ```initializer``` return values from that remote database. Also, we shouldn't forget any updates made to ```counter``` must be visible across the app and reflected on UI.
+We did it! Everything works and looks simple, however, this code doesn't scale well. Problems start arising when we start working with mutable state, and things are getting worse when concurrency comes into play. 
+
+### Scalable Implementation
+
+Let's say the domain expert came to us and said that the initial ```counter``` value is stored on a remote DB and we should make our ```initializer``` return values from that remote database. Also, we shouldn't forget any updates made to ```counter``` must be visible across the app and reflected on UI.
 
