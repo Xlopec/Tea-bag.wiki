@@ -1,5 +1,3 @@
-# Usage Sample
-
 We'll start from something simple, for example, our [sample](https://github.com/Xlopec/Tea-bag#quick-sample) from README. Let's say we want to implement application that adds two numbers ¯\_(ツ)_/¯, displays the result and sends it to some analytic service. 
 
 ### Initial Implementation
