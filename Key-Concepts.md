@@ -103,6 +103,14 @@ value class UsersLoaded(val users: List<User>) : Message
 data class Filter(val registeredOnly: Boolean, ...)
 ```
 
+### Initializer
+
+Initializer is just a specific case of Resolver. It provides initial state and set of commands to execute. It's signature looks like this:
+
+```kotlin
+public typealias Initializer<S, C> = suspend () -> Initial<S, C>
+```
+
 ### Component
 
 Component wires all aforementioned entities together - Initializer, Updater, and Resolver. Together they form Component. The main function of any Component is state management. Component can be considered as a function with the following signature:
