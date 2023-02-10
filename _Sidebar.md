@@ -3,7 +3,7 @@
 Starting working with TEA-Bag:
 
 - [Key Concepts](https://github.com/Xlopec/Tea-bag/wiki/Key-Concepts)
-- [TEA-Bag Usage Sample](https://github.com/Xlopec/Tea-bag/wiki/TEA-Usage-Sample)
+- [TEA-Bag Usage Sample](https://github.com/Xlopec/Tea-bag/wiki/TEA-Bag-Usage-Sample)
 
 Advanced samples & recommendations:
 
