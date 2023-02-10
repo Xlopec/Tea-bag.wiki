@@ -48,7 +48,7 @@ Ok, we know that Updater is a pure function that computes a new state given some
 The Resolver does just that, it consumes input from Updater (our Update data structure) and resolves commands to messages (remember that message is the first argument in our Updater). It has the following declaration:
 
 ```kotlin
-public typealias Resolver<C, M> = (command: C, context: ResolveCtx<M>) -> Unit
+public typealias Resolver<M, S, C> = (snapshot: Snapshot<M, S, C>, context: ResolveCtx<M>) -> Unit
 
 public data class ResolveCtx<in M> internal constructor(
     public val sink: Sink<M>,
