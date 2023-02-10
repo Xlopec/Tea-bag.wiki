@@ -116,7 +116,7 @@ public typealias Initializer<S, C> = suspend () -> Initial<S, C>
 Component wires all aforementioned entities together - Initializer, Updater, and Resolver. Together they form Component. The main function of any Component is state management. Component can be considered as a function with the following signature:
 
 ```kotlin
-(messages: Flow<M>) -> Flow<Snapshot<M, S, C>>
+public typealias Component<M, S, C> = (messages: Flow<M>) -> Flow<Snapshot<M, S, C>>
 ```
 
 It means that it accepts messages and returns snapshots. Snapshots describe the app's state at a particular moment in time. 
