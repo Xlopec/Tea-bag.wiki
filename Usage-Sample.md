@@ -111,3 +111,14 @@ fun main() = runBlocking {
     component(+1, +2, -3).collect(::display)
 }
 ```
+It produces:
+```
+Display: Initial(currentState=0, commands=[])
+Track: "Regular(currentState=1, commands=[1], previousState=0, message=1)"
+Track: "Initial(currentState=0, commands=[])"
+Track: "Regular(currentState=3, commands=[2], previousState=1, message=2)"
+Track: "Regular(currentState=0, commands=[-3], previousState=3, message=-3)"
+Display: Regular(currentState=1, commands=[1], previousState=0, message=1)
+Display: Regular(currentState=3, commands=[2], previousState=1, message=2)
+Display: Regular(currentState=0, commands=[-3], previousState=3, message=-3)
+```
