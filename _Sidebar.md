@@ -5,7 +5,7 @@ Starting working with TEA:
 - [Key Concepts](https://github.com/Xlopec/Tea-bag/wiki/Key-Concepts)
 - [TEA Usage Sample](https://github.com/Xlopec/Tea-bag/wiki/TEA-Usage-Sample)
 
-Advanced samples and recommendations:
+Advanced samples & recommendations:
 
 - [Advanced Initialization](https://github.com/Xlopec/Tea-bag/wiki/Advanced-Initialization)
 
