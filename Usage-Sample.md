@@ -58,3 +58,56 @@ We did it! Everything works and looks simple, however, this code doesn't scale w
 
 Let's say the domain expert came to us and said that the initial ```counter``` value is stored on a remote DB and we should make our ```initializer``` return values from that remote database. Also, we shouldn't forget any updates made to ```counter``` must be visible across the app and reflected on UI.
 
+We can try tackling all the aforementioned problems using TEA. We'll implement new requirements a bit later. Let's first adjust our code to use the TEA library.
+
+Taking Initializer's [signature](https://github.com/Xlopec/Tea-bag/wiki/Key-Concepts#initializer) into account it becomes:
+
+```kotlin
+public typealias Initializer<S, C> = suspend () -> Initial<S, C>
+
+/**Async initializer, provides initial state*/
+suspend fun initializer(): Initial<Int, Int> = Initial(0)
+```
+
+The same goes for other functions. After refactoring they look like the following:
+
+```kotlin
+public typealias Updater<M, S, C> = (message: M, state: S) -> Update<S, C>
+
+public typealias Update<S, C> = Pair<S, Set<C>>
+
+/**App logic, for now it just adds delta to count and returns this as result*/
+fun add(
+    delta: Int,
+    counter: Int,
+): Update<Int, Int> = (counter + delta) to setOf(delta)
+
+/**Some UI, e.g. console*/
+suspend fun display(
+    snapshot: Snapshot<*, *, *>,
+) {
+    println("Display: $snapshot")
+}
+
+/**Some tracker*/
+fun track(
+    event: Snapshot<Int, Int, Int>,
+    ctx: ResolveCtx<Int>,
+) {
+    ctx sideEffect { println("Track: \"$event\"") }
+}
+```
+Our ```main``` function becomes:
+```kotlin
+fun main() = runBlocking {
+    // Somewhere at the application level
+    val component = Component(
+        initializer = ::initializer,
+        resolver = ::track,
+        updater = ::add,
+        scope = this,
+    )
+    // UI = component([message1, message2, ..., message N])
+    component(+1, +2, -3).collect(::display)
+}
+```
