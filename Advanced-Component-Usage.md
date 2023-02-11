@@ -43,7 +43,7 @@ fun main() = runBlocking {
 
 There is often the case when subscriber doesn't need the whole Snapshot, all he needs is to receive, let's say, state updates. In such situations ```toStatesFlow``` extension might help. There are more ```to***Flow``` [extensions](https://github.com/Xlopec/Tea-bag/blob/master/tea-core/src/commonMain/kotlin/io/github/xlopec/tea/core/Component.kt#L95) that might be handy.
 
-### Cold Component
+### "Cold" Computations
 
 Always remember that computations made inside the Component are "cold"! It means that no computations will be made unless there is at least one subscriber present. This sample won't output anything to console:
 
@@ -88,3 +88,34 @@ fun main() = runBlocking {
 }
 ```
 
+### Error Handling
+
+Any exceptions that occur in Updater, Resolver or Initializer are handled by the coroutine scope that we pass to Component builder:
+
+```kotlin
+   @Test
+   fun `when collecting component given initializer throws exception then it is handled by coroutine scope`() {
+        val scope = TestScope(UnconfinedTestDispatcher(name = "Failing host scope"))
+        val expectedException = RuntimeException("hello")
+
+        val component = Component(
+            Env<String, Nothing, Nothing>(
+                initializer = { throw expectedException },
+                resolver = { snapshot, _ -> throw ComponentException("Unexpected snapshot $snapshot") },
+                updater = { _, s -> s },
+                scope = scope
+            )
+        )
+
+        val job = scope.launch { component("").collect() }
+
+        assertTrue(job.isCancelled)
+
+        val th = job.getCancellationException().cause
+
+        assertTrue("Cancellation cause $th") {
+            th is RuntimeException && th.message == expectedException.message
+        }
+        assertTrue(!scope.isActive)
+    }
+```
