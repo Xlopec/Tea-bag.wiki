@@ -8,6 +8,6 @@ Start working with TEA-Bag:
 Advanced samples & recommendations:
 
 - [Async Initialization](https://github.com/Xlopec/Tea-bag/wiki/Async-Initialization)
-
+- [Advanved Component Usage](https://github.com/Xlopec/Tea-bag/wiki/Advanced-Component-Usage)
 - [Debugging Facilities](https://github.com/Xlopec/Tea-bag/wiki/Debugging-Facilities)
 - [Working with Plugin](https://github.com/Xlopec/Tea-bag/wiki/Working-with-Plugin)
