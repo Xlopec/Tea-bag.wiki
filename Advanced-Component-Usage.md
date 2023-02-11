@@ -63,7 +63,7 @@ fun main() {
 
 ### Sharing Options
 
-Component's sharing can be adjusted by providing custom [ShareOptions](https://github.com/Xlopec/Tea-bag/blob/master/tea-core/src/commonMain/kotlin/io/github/xlopec/tea/core/Component.kt#L78) instance to Component builder:
+Component uses [shareIn](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/share-in.html) operator internally to control computation upstream sharing. Thus, if we want to adjust sharing behavior, we can provide custom [ShareOptions](https://github.com/Xlopec/Tea-bag/blob/master/tea-core/src/commonMain/kotlin/io/github/xlopec/tea/core/Component.kt#L78) instance to Component builder:
 
 ```kotlin
 fun main() = runBlocking {
