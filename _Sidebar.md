@@ -7,7 +7,7 @@ Starting working with TEA-Bag:
 
 Advanced samples & recommendations:
 
-- [Advanced Initialization](https://github.com/Xlopec/Tea-bag/wiki/Advanced-Initialization)
+- [Advanced Initialization](https://github.com/Xlopec/Tea-bag/wiki/Async-Initialization)
 
 - [Debugging Facilities](https://github.com/Xlopec/Tea-bag/wiki/Debugging-Facilities)
 - [Working with Plugin](https://github.com/Xlopec/Tea-bag/wiki/Working-with-Plugin)
