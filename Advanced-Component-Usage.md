@@ -1,41 +1,72 @@
+### Share Component
+
 Previously we made a great job making our app's initializer code non-blocking, but what about our [requirement](https://github.com/Xlopec/Tea-bag/wiki/TEA-Bag-Usage-Sample#tea-implementation) to make ```counter```'s state changes visible across the app?
 
-Here is the app code we implemented in the [TEA Bag Usage Sample](https://github.com/Xlopec/Tea-bag/wiki/TEA-Bag-Usage-Sample) chapter:
+To do so, all we need to do is save reference to our Component instance and provide it to our subscribers, no magic here:
 
 ```kotlin
 fun main() = runBlocking {
-    // Somewhere at the application level
     val component = Component(
         initializer = ::initializer,
         resolver = ::track,
         updater = ::add,
         scope = this,
     )
-    // UI = component([message1, message2, ..., message N])
-    component(+1, +2, -3).collect(::display)
+
+    launch {
+      // subscriber 1
+      component(+1, +2, -3).collect(::display)
+    }
+
+    launch {
+      // subscriber 2
+      component(+1).collect(::display)
+    }
 }
 ```
 
-To share our Component all we need to do is save reference to our Component and provide it to our subscribers:
+### Cold Component
+
+Always remember that computations made inside the Component are "cold"! It means that no computations will be made unless there is at least one subscriber present. This sample won't output anything to console:
 
 ```kotlin
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.MainScope
-
-class AndroidApp : Application() {
-    val component by lazy {
-        Component(initializer = Initializer<Int, Int>(0), resolver = ::track, updater = ::add, scope = CoroutineScope(Job()))
-    }
-}
-
-class MainActivity : ComponentActivity(), CoroutineScope by MainScope() {
-   private val component = Component(
+fun main() {
+    runBlocking {
+        val component = Component(
             initializer = ::initializer,
             resolver = ::track,
             updater = ::add,
-            scope = this
-   )
-
+            scope = this,
+        )
+        component(+1, +2, -3)
+    }
 }
-
 ```
+
+### Sharing Options
+
+Component's sharing can be adjusted by providing custom [ShareOptions](https://github.com/Xlopec/Tea-bag/blob/master/tea-core/src/commonMain/kotlin/io/github/xlopec/tea/core/Component.kt#L78) instance to Component:
+
+```kotlin
+fun main() = runBlocking {
+    val component = Component(
+        initializer = ::initializer,
+        resolver = ::track,
+        updater = ::add,
+        scope = this,
+        // share Component using Eagerly strategy
+        shareOptions = ShareOptions(started = SharingStarted.Eagerly, replay = 1U),
+    )
+
+    launch {
+      // subscriber 1
+      component(+1, +2, -3).collect(::display)
+    }
+
+    launch {
+      // subscriber 2
+      component(+1).collect(::display)
+    }
+}
+```
+
